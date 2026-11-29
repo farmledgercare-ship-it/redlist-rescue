@@ -2827,6 +2827,7 @@ function render() {
   const now = new Date();
   const all = state.listings.map((l) => decorate(l, now)).filter((l) => !l.adopted).filter(matchesSpecies);
   const listingsEl = $("listings");
+  listingsEl.classList.remove("listings-loading"); // drop the CLS space reserve now that real content is rendering
   const emptyEl = $("emptyState");
 
   if (state.zip && state.origin) {
